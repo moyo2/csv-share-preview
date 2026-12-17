@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Remove named CSV columns, inspect the result and download a new share copy. Runs in your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+  <title>CSV Share Preview | Gift Moyo</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to tool</a>
+<header class="shell page-head">
+  <p class="eyebrow">Gift Moyo / Data utilities</p>
+  <h1>CSV Share Preview</h1>
+  <p class="intro">Remove columns, check what remains, and download a separate share copy. Your CSV data stays in this tab and is not uploaded or saved by the tool.</p>
+</header>
+<main class="shell" id="main">
+  <noscript><p>This tool needs JavaScript to process the CSV locally.</p></noscript>
+  <section class="panel" aria-labelledby="input-title">
+    <h2 id="input-title"><span class="step" aria-hidden="true">01</span> Paste a CSV</h2>
+    <label for="input">CSV data</label>
+    <p id="format" class="hint">Use a comma-separated CSV with one header row. Maximum paste size: 2 MB.</p>
+    <textarea id="input" rows="7" aria-describedby="format" placeholder="Item,Internal tag,Quantity" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    <div class="actions">
+      <button type="button" id="inspect">Inspect columns</button>
+      <button type="button" id="sample" class="secondary">Try sample</button>
+      <button type="button" id="clear" class="quiet">Clear</button>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </section>
+  <section class="panel" id="choices" aria-labelledby="choices-title" hidden>
+    <h2 id="choices-title"><span class="step" aria-hidden="true">02</span> Drop columns</h2>
+    <p id="drop-hint" class="hint">Check the columns to remove. The preview updates as you choose.</p>
+    <fieldset aria-describedby="drop-hint"><legend class="visually-hidden">Columns to drop</legend><div id="columns" class="column-grid"></div></fieldset>
+  </section>
+  <section class="panel" id="result" aria-labelledby="result-title" hidden>
+    <h2 id="result-title"><span class="step" aria-hidden="true">03</span> Review and download</h2>
+    <p id="counts" class="counts" role="status"></p>
+    <div id="table-wrap" class="table-wrap" tabindex="0" role="region" aria-label="Scrollable CSV preview" hidden>
+      <table id="preview"></table>
+    </div>
+    <p class="warning"><strong>Column removal is not anonymization.</strong> Review the whole output before sharing. Kept cells can still contain sensitive information.</p>
+    <details>
+      <summary>How spreadsheet formulas are handled</summary>
+      <p>Values that look like formulas are prefixed with an apostrophe, including in headers. Some negative numbers may become text. CSV does not guarantee safe spreadsheet import. Import columns as text, verify the result, and don't rely on quoting or re-saving a file to preserve this protection.</p>
+    </details>
+    <div class="actions">
+      <button type="button" id="download" disabled>Download CSV copy</button>
+    </div>
+    <p id="download-status" role="status"></p>
+  </section>
+</main>
+<footer class="shell"><p>CSV Share Preview by Gift Moyo. No accounts, analytics or external services. <a href="https://github.com/moyo2/csv-share-preview">Source and CLI instructions</a></p></footer>
+</body>
+</html>
