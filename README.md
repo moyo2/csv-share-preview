@@ -1,5 +1,7 @@
 # CSV Share Preview
 
+**[Try the live demo](https://moyo2.github.io/csv-share-preview/)**
+
 Make a separate CSV that leaves out internal-only columns. This dependency-free command runs locally and never uploads your data.
 
 ## Quick start
